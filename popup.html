@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Point Blank - SIT SIMS Autofill</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <div class="title-row">
+      <img src="icons/icon-48.png" alt="SIT Logo" class="logo">
+      <div>
+        <h1 class="title">Point Blank</h1>
+        <p class="subtitle">SIT SIMS Portal Autofill</p>
+      </div>
+    </div>
+  </div>
+
+  <form id="settings-form">
+    <div class="form-group">
+      <label for="usn">University Seat Number (USN)</label>
+      <input type="text" id="usn" name="usn" placeholder="e.g. 1SI24CI041" autocomplete="off" required>
+      <span class="hint">Format: 1SI24CI041</span>
+    </div>
+
+    <div class="form-group">
+      <label>Date of Birth (DOB)</label>
+      <div class="dob-row">
+        <select id="dob-day" name="dob-day" required>
+          <option value="" disabled selected>Day</option>
+        </select>
+
+        <select id="dob-month" name="dob-month" required>
+          <option value="" disabled selected>Month</option>
+          <option value="01">01 - Jan</option>
+          <option value="02">02 - Feb</option>
+          <option value="03">03 - Mar</option>
+          <option value="04">04 - Apr</option>
+          <option value="05">05 - May</option>
+          <option value="06">06 - Jun</option>
+          <option value="07">07 - Jul</option>
+          <option value="08">08 - Aug</option>
+          <option value="09">09 - Sep</option>
+          <option value="10">10 - Oct</option>
+          <option value="11">11 - Nov</option>
+          <option value="12">12 - Dec</option>
+        </select>
+
+        <select id="dob-year" name="dob-year" required>
+          <option value="" disabled selected>Year</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="form-group switches">
+      <label class="switch-row">
+        <input type="checkbox" id="auto-fill" checked>
+        <span class="switch-label">
+          <strong>Auto-fill on page load</strong>
+          <small>Fill credentials immediately when portal loads</small>
+        </span>
+      </label>
+
+      <label class="switch-row">
+        <input type="checkbox" id="restore-controls" checked>
+        <span class="switch-label">
+          <strong>Restore right-click & shortcuts</strong>
+          <small>Bypasses website's anti-inspect blocks</small>
+        </span>
+      </label>
+
+      <label class="switch-row">
+        <input type="checkbox" id="auto-submit">
+        <span class="switch-label">
+          <strong>Auto-click Login</strong>
+          <small>Attempts to submit automatically</small>
+        </span>
+      </label>
+    </div>
+
+    <div id="status" class="status-msg"></div>
+
+    <div class="actions">
+      <button type="submit" id="save-btn" class="btn btn-primary">Save Credentials</button>
+      <button type="button" id="fill-btn" class="btn btn-secondary">Fill Active Tab</button>
+    </div>
+
+    <div class="portal-link-row">
+      <a href="https://sims.sit.ac.in/parents/index.php" target="_blank" id="open-portal" class="portal-link">
+        🔗 Open SIMS Portal (parents/index.php)
+      </a>
+    </div>
+  </form>
+
+  <script src="popup.js"></script>
+</body>
+</html>
